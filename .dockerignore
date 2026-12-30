@@ -1,0 +1,26 @@
+
+# Maven build output
+target/
+
+# Git files
+.git/
+.gitignore
+
+# IntelliJ files
+.idea/
+*.iml
+
+# Application logs
+logs/
+
+# Local environment secrets
+.env
+.env.*
+!.env.example
+
+# PostgreSQL credentials
+prometheus/monitoring_password.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db

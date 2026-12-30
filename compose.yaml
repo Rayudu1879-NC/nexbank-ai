@@ -1,0 +1,30 @@
+services:
+  nexbank-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: nexbank-ai:1.0
+    container_name: nexbank-app
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 1G
+        reservations:
+          cpus: "0.25"
+          memory: 512M
+
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+
+    networks:
+      - nexbank-monitoring
+
+networks:
+  nexbank-monitoring:
+    external: true
